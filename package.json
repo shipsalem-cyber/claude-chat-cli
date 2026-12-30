@@ -11,6 +11,7 @@
     "notes-server": "tsx src/notes-server.ts",
     "mcp:sheets": "MCP_COMMAND=npx MCP_ARGS='tsx --env-file-if-exists=.env src/sheets-server.ts' tsx --env-file-if-exists=.env src/mcp-stdio.ts",
     "sheets-server": "tsx --env-file-if-exists=.env src/sheets-server.ts",
+    "orchestrate": "tsx --env-file-if-exists=.env src/orchestrate.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

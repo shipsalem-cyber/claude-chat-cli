@@ -137,6 +137,23 @@ claude mcp add google-sheets -- npx tsx --env-file-if-exists=.env /path/to/claud
 Run that from the project folder, or use absolute paths in `.env`, since the paths are resolved from
 the folder the server starts in.
 
+## Orchestration example
+
+[src/orchestrate.ts](src/orchestrate.ts) coordinates several Claude calls on one task, using the
+**orchestrator-workers** pattern:
+
+1. **Plan:** one call splits the task into 2 to 4 subtasks, returned as typed JSON (structured outputs)
+2. **Work:** one call per subtask, all running in parallel
+3. **Synthesize:** one call merges the findings into a single streamed answer
+
+```bash
+npm run orchestrate -- "Should a small bakery start selling online?"
+```
+
+If a worker fails, the others' results are still used and the answer says what is missing.
+Each run makes 4 to 6 API calls, so it costs more than one chat message. Use this pattern when a task
+splits into independent parts; for a simple question, a single call is cheaper and faster.
+
 ## Ideas to extend it
 
 - Save and load `history` to a JSON file to keep conversations between runs

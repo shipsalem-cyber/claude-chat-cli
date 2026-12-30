@@ -12,9 +12,10 @@ npm start                          # interactive chat
 npm run mcp -- "question"          # remote MCP server through the API's MCP connector
 npm run mcp:stdio -- "question"    # local stdio MCP server (notes by default)
 npm run mcp:sheets -- "question"   # local Google Sheets MCP server
+npm run orchestrate -- "task"      # planner, parallel workers, synthesizer (4 to 6 API calls)
 ```
 
-There are no tests or linter. The chat and `mcp*` commands call the Claude API, which costs money.
+There are no tests or linter. The chat, `mcp*` and `orchestrate` commands call the Claude API, which costs money.
 `mcp:sheets` can also change a real spreadsheet unless `SHEETS_READ_ONLY=true`.
 
 ## Layout
@@ -24,6 +25,7 @@ There are no tests or linter. The chat and `mcp*` commands call the Claude API, 
 - `src/mcp-stdio.ts`: local MCP client; launches `MCP_COMMAND` + `MCP_ARGS` and runs the tool loop
 - `src/notes-server.ts`: stdio MCP server that stores notes in `notes.json`
 - `src/sheets-server.ts`: stdio MCP server for Google Sheets
+- `src/orchestrate.ts`: orchestrator-workers pattern with structured outputs
 
 ## Things to know
 
@@ -35,7 +37,8 @@ There are no tests or linter. The chat and `mcp*` commands call the Claude API, 
   blocks must go back to the API unchanged.
 - **Claude Opus 5.5 rejects** `temperature`, `budget_tokens`, disabled thinking and forced
   `tool_choice`. Use `output_config.effort` to control depth.
-- The model ID is a `MODEL` constant in each of `chat.ts`, `mcp.ts` and `mcp-stdio.ts`; change all three.
+- The model ID is a `MODEL` constant in each of `chat.ts`, `mcp.ts`, `mcp-stdio.ts`
+  and `orchestrate.ts`; change all four.
 - The project uses ES modules (`"type": "module"`), so `__dirname` is not available.
 
 ## Secrets
